@@ -1,0 +1,33 @@
+# Community Help & Request Platform 🤝
+
+A full-stack web application designed to connect people in need with local volunteers. This project allows users to submit, track, and manage help requests using a modern React interface backed by a Python Flask API and a MySQL database.
+
+## 🚀 Features
+* **Request Submission:** A dynamic form to capture details like title, description, and category.
+* **Smart Categorization:** Users can tag requests under **Education**, **Tech**, **Emergency**, or **General Help**.
+* **Real-time Status:** Track whether a request is `Open`, `In Progress`, or `Closed`.
+* **Database Persistence:** All data is securely stored in a MySQL relational database.
+* **Responsive UI:** Built with React for a seamless experience on both mobile and desktop.
+
+## 🛠️ Tech Stack
+* **Frontend:** React.js (Axios for API communication)
+* **Backend:** Python (Flask), Flask-CORS
+* **Database:** MySQL 8.0
+
+## 🗄️ Database Design
+The core of the system is the `help_requests` table, which uses relational constraints to ensure data integrity.
+
+```sql
+CREATE DATABASE community_db;
+USE community_db;
+
+CREATE TABLE help_requests (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(100) NOT NULL,
+    description TEXT NOT NULL,
+    category ENUM('Education', 'Tech', 'Emergency', 'General Help') NOT NULL,
+    status ENUM('Open', 'In Progress', 'Closed') DEFAULT 'Open',
+    user_id INT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
